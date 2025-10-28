@@ -1,0 +1,632 @@
+{
+  "name": "[3/3] Anomaly detection tool (crops dataset)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "bff72623-5da8-4829-abc8-76a4df5594a3",
+      "name": "When clicking ‘Test workflow’",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        -1280,
+        272
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "!0 - 40 item ",
+        "height": 268.48353140372035,
+        "width": 327.8244990224782,
+        "color": 7
+      },
+      "id": "34199758-39af-4cfe-8383-ff381291c1b1",
+      "name": "Sticky Note36",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -432,
+        176
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "**Firecrawl.dev retrieves markdown inc. title, description, links & content. First define the URLs you'd like to scrape**\n",
+        "height": 248.90718753310907,
+        "width": 574.7594700148138,
+        "color": 7
+      },
+      "id": "434dc35a-e8d0-4643-9c04-d19af49f50cb",
+      "name": "Sticky Note28",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1056,
+        192
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {},
+      "id": "e8946172-50ae-4e53-bc9d-b4d850699cc3",
+      "name": "Get urls from own data source",
+      "type": "n8n-nodes-base.noOp",
+      "position": [
+        -1008,
+        272
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cc2c6af0-68d3-49eb-85fe-3288d2ed0f6b",
+              "name": "Page",
+              "type": "array",
+              "value": "[\"https://narotama.ac.id/\", \"https://itats.ac.id/\"]"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "3f1b3cde-59b4-4add-8a83-85d42b5b0ede",
+      "name": "Example fields from data source",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        -816,
+        272
+      ],
+      "notesInFlow": true,
+      "typeVersion": 3.4,
+      "notes": "Define URLs in array"
+    },
+    {
+      "parameters": {
+        "content": "**Connect**\n[\"https://ukdc.ac.id/\", \"https://itats.ac.id/\"]",
+        "height": 94.13486342358942,
+        "width": 510.3561134140244,
+        "color": 5
+      },
+      "id": "1b585556-f829-4486-b321-25d52122aefc",
+      "name": "Sticky Note33",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -1056,
+        464
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "**INTEGRATE WITH FIRECRAWL**\nUpdate the Auth parameter [Firecrawl](https://firecrawl.dev) dev token\n\n**Header Auth parameter**\nname - Authorization\nvalue - your-own-api-key",
+        "height": 168.68864948728321,
+        "width": 284.87764467541297,
+        "color": 5
+      },
+      "id": "6fa8549d-40c6-405e-a00b-0d4223209edb",
+      "name": "Sticky Note34",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -16,
+        512
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "**OUTPUT** \ndata akan berada pada google shet dan airtable",
+        "height": 91.91340067739628,
+        "width": 284.87764467541297,
+        "color": 5
+      },
+      "id": "d9e14746-cb3f-4039-a1f4-52da19f51d1b",
+      "name": "Sticky Note35",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        512
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "Hemat kredit api",
+        "height": 189.23753199986137,
+        "width": 181.96744211154697,
+        "color": 7
+      },
+      "id": "b28d2c95-dc6c-4009-aba3-b04ccdd26b5a",
+      "name": "Sticky Note37",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "maxItems": 40
+      },
+      "id": "c9d90371-9e9c-47de-bd7b-336f71112ecd",
+      "name": "40 items at a time",
+      "type": "n8n-nodes-base.limit",
+      "position": [
+        -400,
+        272
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "batchSize": 10,
+        "options": {
+          "reset": false
+        }
+      },
+      "id": "56a0dc64-9110-4010-99fd-19409d9197b5",
+      "name": "10 at a time",
+      "type": "n8n-nodes-base.splitInBatches",
+      "position": [
+        -240,
+        272
+      ],
+      "typeVersion": 3
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3a959c64-4c3c-4072-8427-67f6f6ecba1b",
+              "name": "title",
+              "type": "string",
+              "value": "={{ $json.data.metadata.title }}"
+            },
+            {
+              "id": "d2da0859-a7a0-4c39-913a-150ecb95d075",
+              "name": "description",
+              "type": "string",
+              "value": "={{ $json.data.metadata.ogDescription }}"
+            },
+            {
+              "id": "62bd2d76-b78d-4501-a59b-a25ed7b345b0",
+              "name": "content",
+              "type": "string",
+              "value": "={{ $json.data.markdown }}"
+            },
+            {
+              "id": "1c42fe7a-1948-4e3c-83f8-6a19c3362ecf",
+              "name": "links",
+              "value": "={{ $json.data.metadata.url }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "004e8d7b-35da-4769-b105-353a4b16f169",
+      "name": "Markdown data and Links",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        208,
+        288
+      ],
+      "notesInFlow": true,
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "Page",
+        "options": {}
+      },
+      "id": "461a97d3-d0d3-4fc4-91c7-322d1a1ce213",
+      "name": "Split out page URLs",
+      "type": "n8n-nodes-base.splitOut",
+      "position": [
+        -624,
+        272
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v1/scrape",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "=\"application/json\""
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer fc-8c599b617e1c4ff492af4b5d8429d052"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"url\": \"{{$json['Page']}}\"\n}\n",
+        "options": {}
+      },
+      "id": "e628d9a7-6147-4ace-aaac-47a78ee0a398",
+      "name": "Retrieve Page Markdown and Links",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        16,
+        288
+      ],
+      "retryOnFail": true,
+      "typeVersion": 4.2,
+      "waitBetweenTries": 5000,
+      "notes": "curl -X POST https://api.firecrawl.dev/v1/scrape \\\n -H 'Content-Type: application/json' \\\n -H 'Authorization: Bearer YOUR_API_KEY' \\\n -d '{\n \"url\": \"https://docs.firecrawl.dev\",\n \"formats\" : [\"markdown\", \"html\"]\n }'\n"
+    },
+    {
+      "parameters": {
+        "amount": 45
+      },
+      "id": "6654ae10-ce96-4c15-8078-e599a7f1be72",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "position": [
+        32,
+        64
+      ],
+      "webhookId": "f10708f0-38c6-4c75-b635-37222d5b183a",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "15FWtLeM5ioVcPuRp6x6UneVAJagtyI-hWT0k9jRYyQE",
+          "mode": "list",
+          "cachedResultName": "OutputWebscrape",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15FWtLeM5ioVcPuRp6x6UneVAJagtyI-hWT0k9jRYyQE/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15FWtLeM5ioVcPuRp6x6UneVAJagtyI-hWT0k9jRYyQE/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{ $json.title }}",
+            "description": "={{ $json.description }}",
+            "content": "={{ $json.content }}",
+            "links": "={{ $json.links }}"
+          },
+          "matchingColumns": [
+            "title"
+          ],
+          "schema": [
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "description",
+              "displayName": "description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "content",
+              "displayName": "content",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "links",
+              "displayName": "links",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        288
+      ],
+      "id": "8276506b-67bf-4b60-83c5-b42df55714e2",
+      "name": "Append or update row in sheet",
+      "retryOnFail": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iWRg5EdyfjmSeV0D",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "appkMlAe60usubV0B",
+          "mode": "list",
+          "cachedResultName": "OutputWebscrape",
+          "cachedResultUrl": "https://airtable.com/appkMlAe60usubV0B"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblBKGnrJp9ljwXxJ",
+          "mode": "list",
+          "cachedResultName": "Table 1 n8n",
+          "cachedResultUrl": "https://airtable.com/appkMlAe60usubV0B/tblBKGnrJp9ljwXxJ"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Title": "={{ $json.title }}",
+            "Description": "={{ $json.description }}",
+            "Content": "={{ $json.content }}",
+            "Links": "={{ $json.links }}"
+          },
+          "matchingColumns": [
+            "Title"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": true
+            },
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Content",
+              "displayName": "Content",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Links",
+              "displayName": "Links",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        288
+      ],
+      "id": "c6f4c545-c9e3-4fa2-b547-7ce3e6b691a3",
+      "name": "Create or update a record",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "laIwh9xAupCzo1Dg",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "10 at a time": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Retrieve Page Markdown and Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "40 items at a time": {
+      "main": [
+        [
+          {
+            "node": "10 at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split out page URLs": {
+      "main": [
+        [
+          {
+            "node": "40 items at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown data and Links": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get urls from own data source": {
+      "main": [
+        [
+          {
+            "node": "Example fields from data source",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Example fields from data source": {
+      "main": [
+        [
+          {
+            "node": "Split out page URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Retrieve Page Markdown and Links": {
+      "main": [
+        [
+          {
+            "node": "Markdown data and Links",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Test workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get urls from own data source",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "10 at a time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Create or update a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create or update a record": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1309dbc9-b61f-497c-b819-5fd101b14228",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f0bb56e8dd18616e08476c51f7024acfe1e6b03b37d3bf8573f3341cf5aa5e0a"
+  },
+  "id": "EhPwKGq5a0LjBMJ9",
+  "tags": [
+    {
+      "updatedAt": "2025-10-27T14:54:16.069Z",
+      "createdAt": "2025-10-27T14:54:16.069Z",
+      "id": "1Zpc0UsVmRWjgCVq",
+      "name": "anomaly-detection"
+    }
+  ]
+}
